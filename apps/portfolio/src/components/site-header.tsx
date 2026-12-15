@@ -1,0 +1,108 @@
+"use client"
+
+import { Menu, X } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
+import { useEffect, useState } from "react"
+
+import { useActiveSection } from "@workspace/ui/hooks/use-active-section"
+import { Button } from "@workspace/ui/components/button"
+import { cn } from "@workspace/ui/lib/utils"
+
+import { ThemeToggle } from "@/components/theme-toggle"
+import { navItems, siteConfig } from "@/config/site"
+
+const sectionIds = navItems.map((item) => item.id)
+
+export function SiteHeader() {
+  const active = useActiveSection(sectionIds)
+  const [open, setOpen] = useState(false)
+
+  // Lukk mobilmenyen med Escape
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open])
+
+  return (
+    <header className="sticky top-0 z-50 border-b bg-header backdrop-blur-md supports-[backdrop-filter]:bg-header">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a
+          href="#top"
+          className="font-heading text-2xl font-bold text-heading no-underline"
+          onClick={() => setOpen(false)}
+        >
+          {siteConfig.name}
+          <span className="text-foreground">.</span>
+        </a>
+
+        <nav aria-label="Hovednavigasjon" className="hidden md:block">
+          <ul className="flex items-center gap-1">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  aria-current={active === item.id ? "true" : undefined}
+                  className={cn(
+                    "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-primary",
+                    active === item.id ? "text-primary" : "text-foreground/80",
+                  )}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            aria-expanded={open}
+            aria-controls="mobilmeny"
+            aria-label={open ? "Lukk meny" : "Åpne meny"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+          </Button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobilmeny"
+            aria-label="Mobilnavigasjon"
+            className="overflow-hidden border-t md:hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <ul className="flex flex-col px-4 py-2">
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={() => setOpen(false)}
+                    aria-current={active === item.id ? "true" : undefined}
+                    className={cn(
+                      "block rounded-md px-3 py-3 text-base font-medium hover:text-primary",
+                      active === item.id ? "text-primary" : "text-foreground",
+                    )}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}

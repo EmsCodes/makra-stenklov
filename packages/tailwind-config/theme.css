@@ -1,0 +1,114 @@
+/*
+ * Felles designsystem (Tailwind v4) for alle apper i monorepoet.
+ *
+ * 1. Merkevarefarger (--brand-*) er råverdiene fra fargepaletten.
+ * 2. Semantiske tokens (--background, --primary osv.) peker på merkevarefargene
+ *    og har egne verdier for lys (:root) og mørk (.dark) modus.
+ * 3. @theme inline gjør tokenene tilgjengelige som Tailwind-klasser
+ *    (bg-background, text-heading, font-heading osv.).
+ *
+ * En app kan overstyre hva som helst ved å redefinere variablene i sin egen
+ * globals.css, f.eks. `:root { --primary: #00f; }`.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Merkevarefarger */
+  --brand-offwhite: #f8f8f8;
+  --brand-gray: #505050;
+  --brand-charcoal: #353535;
+  --brand-ink: #252525;
+  --brand-cream: #ede5d8;
+  --brand-red: #f56457;
+  /* Mørkere variant av rødfargen for god kontrast på lys bakgrunn (WCAG AA) */
+  --brand-red-strong: #b4302a;
+
+  --radius: 0.625rem;
+
+  /* Lys modus */
+  --background: var(--brand-cream);
+  --foreground: var(--brand-ink);
+  --card: var(--brand-offwhite);
+  --card-foreground: var(--brand-ink);
+  --popover: var(--brand-offwhite);
+  --popover-foreground: var(--brand-ink);
+  --primary: var(--brand-red-strong);
+  --primary-foreground: var(--brand-offwhite);
+  --secondary: #e2d8c8;
+  --secondary-foreground: var(--brand-ink);
+  --muted: #e2d8c8;
+  --muted-foreground: #4a4a4a;
+  --accent: #e2d8c8;
+  --accent-foreground: var(--brand-ink);
+  --destructive: #b4302a;
+  --border: #cfc4b2;
+  --input: #cfc4b2;
+  --ring: var(--brand-red-strong);
+  --heading: var(--brand-red-strong);
+  --header: color-mix(in oklab, var(--brand-cream) 85%, transparent);
+}
+
+.dark {
+  /* Mørk modus (standard) */
+  --background: var(--brand-ink);
+  --foreground: var(--brand-offwhite);
+  --card: var(--brand-charcoal);
+  --card-foreground: var(--brand-offwhite);
+  --popover: var(--brand-charcoal);
+  --popover-foreground: var(--brand-offwhite);
+  --primary: var(--brand-red);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--brand-charcoal);
+  --secondary-foreground: var(--brand-offwhite);
+  --muted: var(--brand-charcoal);
+  /* Lysere enn #505050 slik at dempet tekst holder kontrastkravet */
+  --muted-foreground: #bdbdbd;
+  --accent: var(--brand-charcoal);
+  --accent-foreground: var(--brand-cream);
+  --destructive: var(--brand-red);
+  --border: var(--brand-gray);
+  --input: var(--brand-gray);
+  --ring: var(--brand-red);
+  --heading: var(--brand-red);
+  --header: color-mix(in oklab, var(--brand-charcoal) 85%, transparent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-heading: var(--heading);
+  --color-header: var(--header);
+
+  --color-brand-offwhite: var(--brand-offwhite);
+  --color-brand-gray: var(--brand-gray);
+  --color-brand-charcoal: var(--brand-charcoal);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-red: var(--brand-red);
+
+  /* Fontene lastes i appen med next/font og eksponeres som CSS-variabler */
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-playfair), ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
