@@ -33,7 +33,7 @@ pnpm dev:studio      # http://localhost:3333
 pnpm dev             # begge samtidig
 ```
 
-Miljøvariabler er valgfrie lokalt, fordi Sanity-prosjektet (`onmebmj7b` /
+Miljøvariabler er valgfrie lokalt, fordi Sanity-prosjektet (`s6uxlo32` /
 `production`) er satt som standard. Vil du overstyre, kopier eksempelfilene:
 
 ```bash
