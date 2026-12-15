@@ -4,12 +4,14 @@ import type { Project } from "@/sanity/types"
 
 import { ProjectCard } from "./project-card"
 
+// Tar imot prosjektene fra page.tsx. isFallback er true når plassholdere vises
 export function Projects({ projects, isFallback }: { projects: Project[]; isFallback: boolean }) {
   return (
     <Section
       id="prosjekter"
       eyebrow="Prosjekter"
       title="Utvalgte prosjekter"
+      // Viser en annen ingress når prosjektene er plassholdere
       intro={
         isFallback
           ? "Eksempelprosjekter. Ekte prosjekter hentes fra Sanity så snart de er publisert."
@@ -17,6 +19,7 @@ export function Projects({ projects, isFallback }: { projects: Project[]; isFall
       }
     >
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Ett kort per prosjekt. (i % 3) gir forsinkelse per kolonne i rutenettet */}
         {projects.map((project, i) => (
           <li key={project._id}>
             <Reveal delay={(i % 3) * 0.08} className="h-full">

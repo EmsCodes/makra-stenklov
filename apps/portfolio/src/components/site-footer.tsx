@@ -4,6 +4,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/brand-icons"
 import { siteConfig } from "@/config/site"
 
 export function SiteFooter() {
+  // Henter årstallet automatisk, så copyright alltid er oppdatert
   const year = new Date().getFullYear()
 
   return (
@@ -14,6 +15,7 @@ export function SiteFooter() {
           <p className="text-sm text-muted-foreground">{siteConfig.role}</p>
         </div>
 
+        {/* Ikonlenker til e-post, GitHub og LinkedIn */}
         <ul className="flex items-center gap-2" aria-label="Kontakt og sosiale medier">
           <li>
             <FooterLink href={`mailto:${siteConfig.email}`} label="Send e-post">
@@ -44,6 +46,7 @@ export function SiteFooter() {
   )
 }
 
+// Liten hjelpekomponent for ikonlenkene i footeren
 function FooterLink({
   href,
   label,
@@ -60,6 +63,7 @@ function FooterLink({
       href={href}
       aria-label={label}
       className="inline-flex size-10 items-center justify-center rounded-md text-foreground/80 transition-colors hover:bg-accent hover:text-primary"
+      // Eksterne lenker åpnes i ny fane. noopener noreferrer er av sikkerhetshensyn
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}

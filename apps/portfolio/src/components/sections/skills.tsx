@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/componen
 import { Reveal } from "@/components/reveal"
 import { Section } from "@/components/section"
 
+// Hvordan ett ferdighetsområde ser ut
 type Skill = {
   title: string
   description: string
@@ -13,6 +14,7 @@ type Skill = {
   tools: string[]
 }
 
+// De fire ferdighetsområdene. Legg til, fjern eller endre her. Eksporteres så testene kan bruke dem
 export const skills: Skill[] = [
   {
     title: "Frontendutvikling",
@@ -49,16 +51,19 @@ export function Skills() {
       intro="Fire områder jeg jobber med, og verktøyene jeg bruker mest."
     >
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Ett kort per område. delay gjør at kortene tones inn etter hverandre */}
         {skills.map((skill, i) => (
           <li key={skill.title}>
             <Reveal delay={i * 0.08} className="h-full">
               <Card className="h-full">
                 <CardHeader>
+                  {/* Ikonet fra lucide-react. aria-hidden skjuler det for skjermlesere */}
                   <skill.icon className="mb-2 size-8 text-primary" aria-hidden />
                   <CardTitle>{skill.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col gap-4">
                   <p className="text-foreground/85">{skill.description}</p>
+                  {/* Verktøyene vises som små merkelapper (Badge) */}
                   <ul
                     className="mt-auto flex flex-wrap gap-2"
                     aria-label={`Verktøy innen ${skill.title}`}
