@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+// Kortet er satt sammen av små deler: Card, CardHeader, CardTitle osv. Bruk de du trenger
 function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

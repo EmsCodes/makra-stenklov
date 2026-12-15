@@ -16,6 +16,7 @@ import { GithubIcon } from "@/components/brand-icons"
 import { urlFor } from "@/sanity/image"
 import type { Project, ProjectCategory } from "@/sanity/types"
 
+// Oversetter kategori-verdiene fra Sanity til tekst som vises på siden
 const categoryLabels: Record<ProjectCategory, string> = {
   frontend: "Frontend",
   "ux-ui": "UX/UI",
@@ -26,7 +27,9 @@ const categoryLabels: Record<ProjectCategory, string> = {
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <Card className="h-full overflow-hidden pt-0">
+      {/* Bildefelt med fast format 16:9 */}
       <div className="relative aspect-video bg-muted">
+        {/* Har prosjektet bilde, hentes det fra Sanity. Ellers vises forbokstaven i tittelen */}
         {project.coverImage ? (
           <Image
             src={urlFor(project.coverImage).width(1200).height(675).url()}
@@ -44,6 +47,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
       </div>
+      {/* Kategorier, tittel og kort beskrivelse. && betyr "vis bare hvis verdien finnes" */}
       <CardHeader>
         {project.categories && project.categories.length > 0 && (
           <ul className="mb-2 flex flex-wrap gap-2" aria-label="Kategorier">
@@ -61,6 +65,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </CardDescription>
         )}
       </CardHeader>
+      {/* Teknologier og verktøy brukt i prosjektet */}
       {project.tags && project.tags.length > 0 && (
         <CardContent>
           <ul className="flex flex-wrap gap-2" aria-label="Teknologier">
@@ -72,6 +77,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </ul>
         </CardContent>
       )}
+      {/* Lenkeknapper vises bare hvis prosjektet har lenker. sr-only-tekst leses bare av skjermlesere */}
       {(project.liveUrl || project.repoUrl) && (
         <CardFooter className="mt-auto">
           {project.liveUrl && (

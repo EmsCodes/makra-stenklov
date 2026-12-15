@@ -1,3 +1,4 @@
+// "use client" betyr at komponenten kjører i nettleseren (trengs for useState og klikk)
 "use client"
 
 import { Menu, X } from "lucide-react"
@@ -11,13 +12,16 @@ import { cn } from "@workspace/ui/lib/utils"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { navItems, siteConfig } from "@/config/site"
 
+// Lager en liste med id-ene til seksjonene, f.eks. ["om-meg", "ferdigheter", ...]
 const sectionIds = navItems.map((item) => item.id)
 
 export function SiteHeader() {
+  // Finner ut hvilken seksjon som er synlig nå, så riktig lenke kan markeres
   const active = useActiveSection(sectionIds)
+  // Holder styr på om mobilmenyen er åpen eller lukket
   const [open, setOpen] = useState(false)
 
-  // Lukk mobilmenyen med Escape
+  // Lukk mobilmenyen når brukeren trykker Escape. Lytteren fjernes igjen når menyen lukkes
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
@@ -25,9 +29,11 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey)
   }, [open])
 
+  // Selve headeren: logo til venstre, navigasjon i midten, knapper til høyre
   return (
     <header className="sticky top-0 z-50 border-b bg-header backdrop-blur-md supports-[backdrop-filter]:bg-header">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        {/* Logoen/navnet. Klikk tar deg til toppen av siden */}
         <a
           href="#top"
           className="font-heading text-2xl font-bold text-heading no-underline"
@@ -37,8 +43,10 @@ export function SiteHeader() {
           <span className="text-foreground">.</span>
         </a>
 
+        {/* Navigasjon for store skjermer (skjules på mobil med "hidden md:block") */}
         <nav aria-label="Hovednavigasjon" className="hidden md:block">
           <ul className="flex items-center gap-1">
+            {/* Lager én lenke per seksjon. aria-current forteller skjermlesere hvilken som er aktiv */}
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
@@ -56,6 +64,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
+        {/* Knapper til høyre: temabytter og hamburgermeny (bare på mobil) */}
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <Button
@@ -72,6 +81,7 @@ export function SiteHeader() {
         </div>
       </div>
 
+      {/* Mobilmenyen. AnimatePresence lar menyen animeres både inn og ut */}
       <AnimatePresence>
         {open && (
           <motion.nav

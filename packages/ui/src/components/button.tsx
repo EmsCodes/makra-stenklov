@@ -4,6 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+// cva lager knappestilene: grunnstil først, deretter varianter (utseende) og størrelser
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
@@ -23,6 +24,7 @@ const buttonVariants = cva(
         icon: "size-10",
       },
     },
+    // Brukes når variant eller size ikke er oppgitt
     defaultVariants: {
       variant: "default",
       size: "default",
@@ -40,6 +42,7 @@ function Button({
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
   }) {
+  // Med asChild brukes stilen på barnet (f.eks. en <a>), ellers blir det en <button>
   const Comp = asChild ? Slot : "button"
 
   return (

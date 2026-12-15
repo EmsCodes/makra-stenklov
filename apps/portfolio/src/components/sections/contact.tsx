@@ -15,6 +15,7 @@ export function Contact() {
       title="La oss snakke sammen"
       intro="Har du et prosjekt, en stilling eller bare lyst til å slå av en prat? Send meg gjerne en e-post."
     >
+      {/* Kontaktknapper. E-post og lenker hentes fra config/site.ts */}
       <Reveal className="flex flex-wrap gap-4">
         <Button asChild size="lg">
           <a href={`mailto:${siteConfig.email}`}>

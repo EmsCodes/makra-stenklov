@@ -5,15 +5,18 @@ import { Button } from "@workspace/ui/components/button"
 
 import { Reveal } from "@/components/reveal"
 import { siteConfig } from "@/config/site"
+// Bakgrunnsbildet importeres direkte, så Next.js kan optimalisere det
 import heroBg from "@/assets/hero-bg.webp"
 
 export function Hero() {
   return (
+    // Hero er den første seksjonen. id="top" brukes av logo-lenken i headeren
     <section
       id="top"
       aria-labelledby="hero-tittel"
       className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
     >
+      {/* Bakgrunnsbildet fyller hele seksjonen. priority laster det først, siden det vises med en gang */}
       <Image
         src={heroBg}
         alt=""
@@ -29,6 +32,7 @@ export function Hero() {
         className="absolute inset-0 -z-10 bg-gradient-to-b from-background/95 via-background/80 to-background"
       />
 
+      {/* Tekst og knapper. Hver del tones inn litt etter den forrige (delay) */}
       <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
         <Reveal>
           <p className="mb-4 text-sm font-semibold tracking-widest text-muted-foreground uppercase">
@@ -46,6 +50,7 @@ export function Hero() {
             raske og tilgjengelige løsninger fra idé til ferdig produkt.
           </p>
         </Reveal>
+        {/* asChild gjør at knappestilen brukes på lenken i stedet for en <button> */}
         <Reveal delay={0.3} className="mt-10 flex flex-wrap gap-4">
           <Button asChild size="lg">
             <a href="#prosjekter">Se prosjektene mine</a>
@@ -56,6 +61,7 @@ export function Hero() {
         </Reveal>
       </div>
 
+      {/* Pil nederst som hopper ned til Om meg */}
       <a
         href="#om-meg"
         aria-label="Scroll videre til Om meg"

@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/reveal"
 import { Section } from "@/components/section"
 
+// Korte fakta som vises i boksen til høyre. Endre teksten her
 const facts = [
   { label: "Fokus", value: "Frontend og UX/UI" },
   { label: "Verktøy", value: "React, Next.js, Figma" },
@@ -9,6 +10,7 @@ const facts = [
 
 export function About() {
   return (
+    // Section gir felles overskrift og luft. id brukes av lenkene i headeren
     <Section id="om-meg" eyebrow="Om meg" title="Litt om meg">
       <div className="grid gap-12 md:grid-cols-[3fr_2fr]">
         <Reveal className="space-y-5 text-lg leading-relaxed text-foreground/90">
@@ -21,6 +23,7 @@ export function About() {
             jobbe med fremover.
           </p>
         </Reveal>
+        {/* Faktaboks. <dl> er en "definisjonsliste" med par av tittel (dt) og verdi (dd) */}
         <Reveal delay={0.1}>
           <dl className="grid gap-6 rounded-xl border bg-card p-6">
             {facts.map((fact) => (
