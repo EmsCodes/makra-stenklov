@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Midlertidig: de nyeste @sanity/cli-build og @sanity/workbench-cli krever
+# @sanity/cli-core@3.19.1, som ikke er publisert ennå. Fjern blokken når
+# `pnpm install` fungerer uten den.
+overrides:
+  "@sanity/cli-build": "7.7.4"
+  "@sanity/workbench-cli": "2.24.0"

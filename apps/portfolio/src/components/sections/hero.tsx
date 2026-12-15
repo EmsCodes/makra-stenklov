@@ -1,0 +1,68 @@
+import { ArrowDown } from "lucide-react"
+import Image from "next/image"
+
+import { Button } from "@workspace/ui/components/button"
+
+import { Reveal } from "@/components/reveal"
+import { siteConfig } from "@/config/site"
+import heroBg from "@/assets/hero-bg.webp"
+
+export function Hero() {
+  return (
+    <section
+      id="top"
+      aria-labelledby="hero-tittel"
+      className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
+    >
+      <Image
+        src={heroBg}
+        alt=""
+        fill
+        priority
+        placeholder="blur"
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+      {/* Overlegg som gir kontrast mellom bakgrunnsbildet og teksten */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-background/95 via-background/80 to-background"
+      />
+
+      <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+        <Reveal>
+          <p className="mb-4 text-sm font-semibold tracking-widest text-muted-foreground uppercase">
+            Hei, jeg er {siteConfig.name}
+          </p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <h1 id="hero-tittel" className="max-w-3xl text-5xl leading-tight font-bold sm:text-7xl">
+            Jeg designer og bygger digitale opplevelser.
+          </h1>
+        </Reveal>
+        <Reveal delay={0.2}>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/90 sm:text-xl">
+            Frontendutvikling, UX/UI, webdesign og kunstig intelligens. Jeg lager brukervennlige,
+            raske og tilgjengelige løsninger fra idé til ferdig produkt.
+          </p>
+        </Reveal>
+        <Reveal delay={0.3} className="mt-10 flex flex-wrap gap-4">
+          <Button asChild size="lg">
+            <a href="#prosjekter">Se prosjektene mine</a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href="#kontakt">Ta kontakt</a>
+          </Button>
+        </Reveal>
+      </div>
+
+      <a
+        href="#om-meg"
+        aria-label="Scroll videre til Om meg"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce rounded-full p-2 text-foreground/70 hover:text-primary"
+      >
+        <ArrowDown className="size-6" aria-hidden />
+      </a>
+    </section>
+  )
+}

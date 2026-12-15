@@ -1,0 +1,35 @@
+{
+  "name": "makra-stenklov",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.21"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:portfolio": "turbo run dev --filter=portfolio",
+    "dev:studio": "turbo run dev --filter=studio",
+    "build": "turbo run build",
+    "build:portfolio": "turbo run build --filter=portfolio",
+    "build:studio": "turbo run build --filter=studio",
+    "start:portfolio": "pnpm --filter portfolio start",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter portfolio test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "turbo": "^2.11.14",
+    "typescript": "~6.0.3"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx,jsx,json,css,md,yml,yaml}": "prettier --write"
+  }
+}

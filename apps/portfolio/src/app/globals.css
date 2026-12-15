@@ -1,0 +1,7 @@
+/* Felles stiler og tema kommer fra UI-pakken */
+@import "@workspace/ui/globals.css";
+
+/*
+ * App-spesifikke overstyringer kan legges her, f.eks.:
+ * .dark { --primary: #ff7a6e; }
+ */

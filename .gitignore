@@ -1,0 +1,39 @@
+# Avhengigheter
+node_modules
+.pnpm-store
+
+# Bygg
+.next
+out
+dist
+build
+*.tsbuildinfo
+next-env.d.ts
+
+# Turborepo
+.turbo
+
+# Sanity
+.sanity
+
+# Miljøvariabler
+.env
+.env*.local
+
+# Testing
+coverage
+test-results
+playwright-report
+blob-report
+playwright/.cache
+
+# Vercel
+.vercel
+
+# Logger og OS
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+*.pem
