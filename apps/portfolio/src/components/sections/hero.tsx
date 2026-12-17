@@ -7,6 +7,8 @@ import { Reveal } from "@/components/reveal"
 import { siteConfig } from "@/config/site"
 // Bakgrunnsbildet importeres direkte, så Next.js kan optimalisere det
 import heroBg from "@/assets/hero-bg.webp"
+// Gjennomsiktige sirkler i #505050 som fader ut mot øvre høyre hjørne
+import heroSirkler from "@/assets/hero-sirkler.svg"
 
 export function Hero() {
   return (
@@ -30,6 +32,15 @@ export function Hero() {
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-to-b from-background/95 via-background/80 to-background"
+      />
+      {/* Sirkelmønsteret ligger over overlegget så det synes. Svakere i lys modus, der grått blir mørkt mot krem */}
+      <Image
+        src={heroSirkler}
+        alt=""
+        fill
+        priority
+        unoptimized
+        className="pointer-events-none -z-10 object-cover opacity-40 dark:opacity-100"
       />
 
       {/* Tekst og knapper. Hver del tones inn litt etter den forrige (delay) */}
