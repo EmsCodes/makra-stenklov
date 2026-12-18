@@ -11,6 +11,7 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import { ThemeToggle } from "@/components/theme-toggle"
 import { navItems, siteConfig } from "@/config/site"
+import { MenuIcon } from "@/components/menu-icon"
 
 // Lager en liste med id-ene til seksjonene, f.eks. ["om-meg", "ferdigheter", ...]
 const sectionIds = navItems.map((item) => item.id)
@@ -31,7 +32,7 @@ export function SiteHeader() {
 
   // Selve headeren: logo til venstre, navigasjon i midten, knapper til høyre
   return (
-    <header className="sticky top-0 z-50 border-b bg-header backdrop-blur-md supports-[backdrop-filter]:bg-header">
+    <header className="sticky top-0 z-50 bg-header backdrop-blur-md supports-[backdrop-filter]:bg-header">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Logoen/navnet. Klikk tar deg til toppen av siden */}
         <a
@@ -39,7 +40,7 @@ export function SiteHeader() {
           className="font-heading text-2xl font-bold text-heading no-underline"
           onClick={() => setOpen(false)}
         >
-          {siteConfig.name}
+          {siteConfig.logo}
           <span className="text-foreground">.</span>
         </a>
 
@@ -76,7 +77,7 @@ export function SiteHeader() {
             aria-label={open ? "Lukk meny" : "Åpne meny"}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+            {open ? <X className="size-5" aria-hidden /> : <MenuIcon />}
           </Button>
         </div>
       </div>
@@ -87,7 +88,7 @@ export function SiteHeader() {
           <motion.nav
             id="mobilmeny"
             aria-label="Mobilnavigasjon"
-            className="overflow-hidden border-t md:hidden"
+            className="overflow-hidden md:hidden"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

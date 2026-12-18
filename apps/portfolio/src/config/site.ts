@@ -4,6 +4,7 @@
  */
 export const siteConfig = {
   name: "Endre",
+  logo: "Makra-Stenkløv",
   title: "Endre | Frontendutvikler, UX/UI-designer og KI-entusiast",
   role: "Frontendutvikler og designer",
   description:

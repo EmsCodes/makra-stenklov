@@ -27,13 +27,13 @@
   --radius: 0.625rem;
 
   /* Lys modus */
-  --background: var(--brand-cream);
+  --background: var(--brand-offwhite);
   --foreground: var(--brand-ink);
   --card: var(--brand-offwhite);
   --card-foreground: var(--brand-ink);
   --popover: var(--brand-offwhite);
   --popover-foreground: var(--brand-ink);
-  --primary: var(--brand-red-strong);
+  --primary: var(--brand-red);
   --primary-foreground: var(--brand-offwhite);
   --secondary: #e2d8c8;
   --secondary-foreground: var(--brand-ink);
@@ -44,9 +44,9 @@
   --destructive: #b4302a;
   --border: #cfc4b2;
   --input: #cfc4b2;
-  --ring: var(--brand-red-strong);
-  --heading: var(--brand-red-strong);
-  --header: color-mix(in oklab, var(--brand-cream) 85%, transparent);
+  --ring: var(--brand-red);
+  --heading: var(--brand-red);
+  --header: color-mix(in oklab, var(--brand-offwhite) 85%, transparent);
 }
 
 .dark {

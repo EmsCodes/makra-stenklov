@@ -3,9 +3,12 @@ import { Section } from "@/components/section"
 
 // Korte fakta som vises i boksen til høyre. Endre teksten her
 const facts = [
-  { label: "Fokus", value: "Frontend og UX/UI" },
-  { label: "Verktøy", value: "React, Next.js, Figma" },
-  { label: "Interesse", value: "KI i brukergrensesnitt" },
+  { label: "Fokus", value: "Frontend, UX/UI, Webdesign og grafisk design" },
+  { label: "Verktøy", value: "Next.js, Tailwind CSS, Adobe XD, Figma" },
+  {
+    label: "Interesse",
+    value: "God og trygg anvendelse av KI i utvikling og brukervennlighet og tilgjengelighet",
+  },
 ]
 
 export function About() {
@@ -28,7 +31,7 @@ export function About() {
           <dl className="grid gap-6 rounded-xl border bg-card p-6">
             {facts.map((fact) => (
               <div key={fact.label}>
-                <dt className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+                <dt className="text-sm font-bold tracking-wide text-muted-foreground uppercase">
                   {fact.label}
                 </dt>
                 <dd className="mt-1 text-lg">{fact.value}</dd>

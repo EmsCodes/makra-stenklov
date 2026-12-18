@@ -1,15 +1,10 @@
 import { ArrowDown } from "lucide-react"
-import Image from "next/image"
-
 import { Button } from "@workspace/ui/components/button"
 
 import { Reveal } from "@/components/reveal"
 import { siteConfig } from "@/config/site"
-// Bakgrunnsbildet importeres direkte, så Next.js kan optimalisere det
-import heroBg from "@/assets/hero-bg.webp"
-// Gjennomsiktige sirkler i #505050 som fader ut mot øvre høyre hjørne
 import heroSirkler from "@/assets/hero-sirkler.svg"
-
+import Image from "next/image"
 export function Hero() {
   return (
     // Hero er den første seksjonen. id="top" brukes av logo-lenken i headeren
@@ -18,16 +13,6 @@ export function Hero() {
       aria-labelledby="hero-tittel"
       className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
     >
-      {/* Bakgrunnsbildet fyller hele seksjonen. priority laster det først, siden det vises med en gang */}
-      <Image
-        src={heroBg}
-        alt=""
-        fill
-        priority
-        placeholder="blur"
-        sizes="100vw"
-        className="-z-20 object-cover"
-      />
       {/* Overlegg som gir kontrast mellom bakgrunnsbildet og teksten */}
       <div
         aria-hidden
@@ -38,9 +23,9 @@ export function Hero() {
         src={heroSirkler}
         alt=""
         fill
-        priority
+        preload
         unoptimized
-        className="pointer-events-none -z-10 object-cover opacity-40 dark:opacity-100"
+        className="pointer-events-none -z-10 object-cover opacity-20 dark:opacity-40"
       />
 
       {/* Tekst og knapper. Hver del tones inn litt etter den forrige (delay) */}

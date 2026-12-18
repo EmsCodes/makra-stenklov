@@ -18,7 +18,7 @@ type Skill = {
 export const skills: Skill[] = [
   {
     title: "Frontendutvikling",
-    description: "Moderne, raske og tilgjengelige nettsider og apper.",
+    description: "Moderne, raske og tilgjengelige nettsider og web-apper.",
     icon: Code2,
     tools: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
   },
@@ -48,7 +48,7 @@ export function Skills() {
       id="ferdigheter"
       eyebrow="Ferdigheter"
       title="Hva jeg kan hjelpe med"
-      intro="Fire områder jeg jobber med, og verktøyene jeg bruker mest."
+      intro="Områdene jeg jobber med, og verktøyene jeg bruker mest."
     >
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {/* Ett kort per område. delay gjør at kortene tones inn etter hverandre */}
