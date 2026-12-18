@@ -82,13 +82,14 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobilmenyen. AnimatePresence lar menyen animeres både inn og ut */}
+      {/* Mobilmenyen. Ligger oppå innholdet (absolute) i stedet for å dytte det ned.
+          AnimatePresence lar menyen animeres både inn og ut */}
       <AnimatePresence>
         {open && (
           <motion.nav
             id="mobilmeny"
             aria-label="Mobilnavigasjon"
-            className="overflow-hidden md:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden bg-popover md:hidden"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
