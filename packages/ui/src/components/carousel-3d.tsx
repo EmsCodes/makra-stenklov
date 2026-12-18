@@ -60,6 +60,8 @@ export function Carousel3D<T>({
   const [position, setPosition] = React.useState(0)
   const [playing, setPlaying] = React.useState(true)
   const [paused, setPaused] = React.useState(false)
+  // Hvor fingeren startet et sveip (null når ingen finger er nede)
+  const swipeStartX = React.useRef<number | null>(null)
 
   // STEG 5: Utledede verdier. % slots gjør position om til en plass (0 til slots-1).
   // Plassen og elementet som står foran
@@ -130,14 +132,28 @@ export function Carousel3D<T>({
         {`${activeIndex + 1} av ${count}: ${getItemLabel(items[activeIndex]!)}`}
       </p>
 
-      {/* STEG 11: Scenen. perspective gir dybde, overflow-clip skjuler kortene utenfor kantene */}
+      {/* STEG 11: Scenen. perspective gir dybde, overflow-clip skjuler kortene utenfor kantene.
+          touch-pan-y: nettleseren tar seg av scrolling opp og ned, mens sideveis sveip går til oss */}
       {/* Scenen. CSS-variablene styrer geometrien:
-          --w = kortbredde, --n = antall plasser, --r = radius regnet ut med tan() */}
+          --w = kortbredde (større på mobil og nettbrett), --n = antall plasser,
+          --r = radius regnet ut med tan() */}
       <div
-        className="overflow-clip py-8 [perspective:1800px]"
+        className="touch-pan-y overflow-clip py-8 [--w:min(72vw,420px)] [perspective:1800px] md:[--w:min(60vw,460px)] lg:[--w:clamp(240px,34vw,420px)]"
+        // STEG 11b: Sveip. Husk hvor fingeren startet, og bytt ett kort når den slippes
+        // etter minst 40 px sideveis. Mus tas ikke med, så klikk på lenker virker som før
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse") swipeStartX.current = e.clientX
+        }}
+        onPointerUp={(e) => {
+          if (swipeStartX.current === null) return
+          const dx = e.clientX - swipeStartX.current
+          swipeStartX.current = null
+          // Sveip mot venstre = neste kort, mot høyre = forrige
+          if (Math.abs(dx) > 40) setPosition((p) => p + (dx < 0 ? 1 : -1))
+        }}
+        onPointerCancel={() => (swipeStartX.current = null)}
         style={
           {
-            "--w": "clamp(240px, 34vw, 420px)",
             "--n": slots,
             "--r": "calc(var(--w) / 2 / tan(180deg / var(--n)) * 1.06)",
           } as React.CSSProperties
