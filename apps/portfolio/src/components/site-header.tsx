@@ -1,7 +1,7 @@
 // "use client" betyr at komponenten kjører i nettleseren (trengs for useState og klikk)
 "use client"
 
-import { Menu, X } from "lucide-react"
+import { X } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useEffect, useState } from "react"
 
