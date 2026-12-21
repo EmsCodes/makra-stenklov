@@ -32,18 +32,18 @@ export function Hero() {
       <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
         <Reveal>
           <p className="mb-4 text-sm font-semibold tracking-widest text-muted-foreground uppercase">
-            Hei, jeg er {siteConfig.name}
+            Hei, mitt navn er {siteConfig.name}
           </p>
         </Reveal>
         <Reveal delay={0.1}>
           <h1 id="hero-tittel" className="max-w-3xl text-5xl leading-tight font-bold sm:text-7xl">
-            Jeg designer og bygger digitale opplevelser.
+            Frontendutvikler og Grafisk Designer
           </h1>
         </Reveal>
         <Reveal delay={0.2}>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/90 sm:text-xl">
-            Frontendutvikling, UX/UI, webdesign og kunstig intelligens. Jeg lager brukervennlige,
-            raske og tilgjengelige løsninger fra idé til ferdig produkt.
+            Med solid kompetanse innen kode og design forener jeg brukeropplevelse og
+            funksjonalitet.
           </p>
         </Reveal>
         {/* asChild gjør at knappestilen brukes på lenken i stedet for en <button> */}

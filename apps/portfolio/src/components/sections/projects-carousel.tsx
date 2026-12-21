@@ -31,7 +31,7 @@ function RingCard({ project }: { project: Project }) {
   return (
     // article: hvert kort er en selvstendig innholdsbit.
     // Høyere format på mobil (4:5) og nettbrett (4:3), bredt på store skjermer (16:10)
-    <article className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-brand-ink shadow-2xl transition-shadow sm:aspect-[4/3] lg:aspect-[16/10]">
+    <article className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-brand-ink shadow-xl transition-shadow sm:aspect-[4/3] lg:aspect-[16/10]">
       {/* Har prosjektet bilde, hentes det fra Sanity. Ellers vises forbokstaven i tittelen */}
       {project.coverImage ? (
         <Image
