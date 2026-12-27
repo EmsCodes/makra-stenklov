@@ -37,4 +37,15 @@ export const fallbackProjects: Project[] = [
     liveUrl: null,
     repoUrl: null,
   },
+  {
+    _id: "placeholder-4",
+    title: "Nettside for et arkitektkontor",
+    slug: null,
+    summary: "Visuell identitet og nettside der store bilder og rolig typografi får styre.",
+    categories: ["webdesign"],
+    tags: ["Figma", "Typografi", "Next.js"],
+    coverImage: null,
+    liveUrl: null,
+    repoUrl: null,
+  },
 ]

@@ -6,15 +6,14 @@ import { fallbackProjects } from "@/data/fallback-projects"
 import { ProjectCard } from "./project-card"
 
 describe("ProjectCard", () => {
-  it("viser tittel, kategorier og teknologier", () => {
+  it("viser tittel, beskrivelse og kategorier", () => {
     const project = fallbackProjects[0]!
     render(<ProjectCard project={project} />)
 
     expect(screen.getByRole("heading", { name: project.title })).toBeInTheDocument()
     expect(screen.getByText("Frontend")).toBeInTheDocument()
-    for (const tag of project.tags ?? []) {
-      expect(screen.getByText(tag)).toBeInTheDocument()
-    }
+    expect(screen.getByText("UX/UI")).toBeInTheDocument()
+    expect(screen.getByText(project.summary!)).toBeInTheDocument()
   })
 
   it("viser lenker når prosjektet har URL-er", () => {

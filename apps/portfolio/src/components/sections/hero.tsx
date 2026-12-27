@@ -3,31 +3,15 @@ import { Button } from "@workspace/ui/components/button"
 
 import { Reveal } from "@/components/reveal"
 import { siteConfig } from "@/config/site"
-import heroSirkler from "@/assets/hero-sirkler.svg"
-import Image from "next/image"
+
 export function Hero() {
   return (
     // Hero er den første seksjonen. id="top" brukes av logo-lenken i headeren
     <section
       id="top"
       aria-labelledby="hero-tittel"
-      className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center"
     >
-      {/* Overlegg som gir kontrast mellom bakgrunnsbildet og teksten */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-background/95 via-background/80 to-background"
-      />
-      {/* Sirkelmønsteret ligger over overlegget så det synes. Svakere i lys modus, der grått blir mørkt mot krem */}
-      <Image
-        src={heroSirkler}
-        alt=""
-        fill
-        preload
-        unoptimized
-        className="pointer-events-none -z-10 object-cover opacity-20 dark:opacity-40"
-      />
-
       {/* Tekst og knapper. Hver del tones inn litt etter den forrige (delay) */}
       <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
         <Reveal>
@@ -35,8 +19,12 @@ export function Hero() {
             Hei, mitt navn er {siteConfig.name}
           </p>
         </Reveal>
+        {/* 11.2vw hindrer at «Frontendutvikler» blir bredere enn skjermen på små mobiler */}
         <Reveal delay={0.1}>
-          <h1 id="hero-tittel" className="max-w-3xl text-5xl leading-tight font-bold sm:text-7xl">
+          <h1
+            id="hero-tittel"
+            className="max-w-3xl text-[min(3rem,11.2vw)] leading-tight font-bold sm:text-7xl"
+          >
             Frontendutvikler og Grafisk Designer
           </h1>
         </Reveal>
