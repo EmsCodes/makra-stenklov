@@ -1,7 +1,7 @@
 import { Section } from "@/components/section"
 import type { Project } from "@/sanity/types"
 
-import { ProjectsCarousel } from "./projects-carousel"
+import { ProjectsList } from "./projects-list"
 
 // Tar imot prosjektene fra page.tsx. isFallback er true når plassholdere vises
 export function Projects({ projects, isFallback }: { projects: Project[]; isFallback: boolean }) {
@@ -17,7 +17,7 @@ export function Projects({ projects, isFallback }: { projects: Project[]; isFall
           : "Et utvalg av ting jeg har designet og bygget."
       }
     >
-      <ProjectsCarousel projects={projects} />
+      <ProjectsList projects={projects} />
     </Section>
   )
 }
