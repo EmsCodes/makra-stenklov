@@ -3,6 +3,7 @@ node_modules
 .turbo
 .sanity
 dist
+storybook-static
 coverage
 playwright-report
 test-results

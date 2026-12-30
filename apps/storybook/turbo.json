@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      // Storybook viser også komponenter fra porteføljen, så endringer der må gi nytt bygg
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/portfolio/src/**"],
+      "outputs": ["storybook-static/**"]
+    }
+  }
+}
