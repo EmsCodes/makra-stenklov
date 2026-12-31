@@ -10,6 +10,7 @@ komponenter, tema og oppsett.
 apps/
   portfolio/          Next.js-appen (selve porteføljen)
   studio/             Sanity Studio (CMS for prosjekter)
+  storybook/          Storybook, viser komponentene hver for seg
 packages/
   ui/                 Delte shadcn/ui-komponenter, hooks og globale stiler
   tailwind-config/    Felles Tailwind v4-tema (farger, fonter) og PostCSS-oppsett
@@ -30,7 +31,8 @@ Krav: **Node 22.21+** (se `.nvmrc`) og **pnpm 10** (`corepack enable` gir riktig
 pnpm install
 pnpm dev:portfolio   # http://localhost:3000
 pnpm dev:studio      # http://localhost:3333
-pnpm dev             # begge samtidig
+pnpm dev:storybook   # http://localhost:6006
+pnpm dev             # alle samtidig
 ```
 
 Miljøvariabler er valgfrie lokalt, fordi Sanity-prosjektet (`s6uxlo32` /
@@ -47,8 +49,10 @@ cp apps/studio/.env.example apps/studio/.env.local
 | ---------------------- | -------------------------------------------- |
 | `pnpm dev:portfolio`   | Starter porteføljen i utviklingsmodus        |
 | `pnpm dev:studio`      | Starter Sanity Studio                        |
+| `pnpm dev:storybook`   | Starter Storybook                            |
 | `pnpm build`           | Bygger alle apper                            |
 | `pnpm build:portfolio` | Bygger bare porteføljen                      |
+| `pnpm build:storybook` | Bygger bare Storybook                        |
 | `pnpm start:portfolio` | Kjører det bygde porteføljen (etter `build`) |
 | `pnpm lint`            | ESLint i alle pakker                         |
 | `pnpm typecheck`       | TypeScript-sjekk i alle pakker               |
@@ -132,6 +136,18 @@ Legg til nye shadcn-komponenter fra app-mappen, så havner de i den delte pakken
 cd apps/portfolio
 pnpm dlx shadcn@latest add dialog
 ```
+
+## Storybook (`apps/storybook`)
+
+Storybook viser komponentene hver for seg, i alle varianter og i lys og mørk modus.
+Stories ligger ved siden av komponenten, for eksempel `button.stories.tsx`, og hentes
+fra både `packages/ui/src` og `apps/portfolio/src`.
+
+- Start `title` med gruppen i menyen: `Foundations`, `Primitives`, `Composites`,
+  `Sections` eller `Pages`, for eksempel `Primitives/Button`.
+- Fanen **Accessibility** viser brudd på tilgjengelighetskravene. De stopper ikke
+  bygget ennå.
+- `.storybook/storybook.lock` lages av Storybook og skal være med i git.
 
 ## Sanity Studio (`apps/studio`)
 
