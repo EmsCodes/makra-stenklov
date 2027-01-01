@@ -59,7 +59,7 @@ Kjør fra rotmappen. Bruk alltid `pnpm`, aldri `npm` eller `yarn`.
 ## Ikoner
 
 - Bruk Lucide (`lucide-react`) til alle vanlige ikoner: https://lucide.dev/icons
-- Bruk Simple Icons til merkevarelogoer: https://simpleicons.org
+- Bruk Simple Icons til merkevarelogoer: https://simpleicons.org. Unntak: LinkedIn finnes ikke der, så bruk `LinkedinIcon` i `apps/portfolio/src/components/brand-icons.tsx`.
 - Ikke bland inn andre ikonbiblioteker.
 - Dekorative ikoner har `aria-hidden="true"`.
 - Knapper med bare ikon har `aria-label` på selve knappen, og ikonet inni har `aria-hidden="true"`.
