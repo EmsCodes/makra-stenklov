@@ -56,6 +56,15 @@ Kjør fra rotmappen. Bruk alltid `pnpm`, aldri `npm` eller `yarn`.
 - Rødfargen `#F56457` har 5.0:1 mot `#252525`, men bare 4.0:1 mot `#353535` (kort) og 2.9:1 mot `#F8F8F8`. Bruk den ikke til liten tekst på kort. På lys bakgrunn brukes `--brand-red-strong` til tekst.
 - `#505050` er for svak til tekst og nødvendige kanter på mørk bakgrunn. Bruk `text-muted-foreground` til dempet tekst.
 
+## Ikoner
+
+- Bruk Lucide (`lucide-react`) til alle vanlige ikoner: https://lucide.dev/icons
+- Bruk Simple Icons til merkevarelogoer: https://simpleicons.org
+- Ikke bland inn andre ikonbiblioteker.
+- Dekorative ikoner har `aria-hidden="true"`.
+- Knapper med bare ikon har `aria-label` på selve knappen, og ikonet inni har `aria-hidden="true"`.
+- Ikoner som gir informasjon alene, uten tekst ved siden av, har `role="img"` og `aria-label`.
+
 ## Tilgjengelighet (WCAG 2.2 AA)
 
 - Semantisk HTML først. ARIA bare når HTML ikke strekker til.
